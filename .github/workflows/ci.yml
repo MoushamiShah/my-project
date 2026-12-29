@@ -5,10 +5,11 @@ on:
   push:
     branches: [master]
   pull_request:
-   branches: [master]
+    branches: [master]
 
 jobs:
   check:
+    name: CI - Check project
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +21,8 @@ jobs:
 
       - name: CI completed
         run: echo "Project files checked successfully!"
-         deploy:
+
+  deploy:
     name: CD - Deploy website
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
